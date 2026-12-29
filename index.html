@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evergreen Naukri</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body{font-family:Arial;text-align:center;margin:0;padding:14px 12px 95px;color:#274d2d;min-height:100vh;
+background:radial-gradient(circle at 15% 10%,#ffe3ef 0,transparent 34%),
+radial-gradient(circle at 85% 15%,#fff3c4 0,transparent 32%),
+radial-gradient(circle at 50% 95%,#d8f5dc 0,transparent 40%),
+linear-gradient(160deg,#ffffff,#eefaf0 45%,#fff5f8)}
+h1{margin:8px;font-size:34px;color:#0a7a2f;text-shadow:2px 2px 0 #ffe3ef,4px 4px 0 #f5d76e66}
+#tagline{color:#7a5a12;font-weight:bold;margin-bottom:8px}
+#countBox{font-weight:bold;color:#0a7a2f;margin:6px}
+.box{background:#ffffffdd;border:2px solid #f3c6d8;border-radius:20px;padding:16px;max-width:460px;margin:12px auto;box-shadow:0 8px 24px #d9a7bd33,0 2px 0 #f5d76e}
+.box h2{color:#0a7a2f;margin:6px}
+input,select,textarea{padding:12px;font-size:17px;width:88%;margin:5px;border-radius:12px;border:2px solid #a9dfb5;background:#fffdf5;font-family:Arial;color:#274d2d;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#e8b93c;box-shadow:0 0 0 3px #ffe9a8}
+button{background:linear-gradient(#ffe97a,#f5c542);color:#5b4300;border:0;padding:13px 18px;font-size:17px;font-weight:bold;border-radius:14px;margin:5px;box-shadow:0 3px 0 #c99a1f}
+.tab{background:#ffffff;color:#0a7a2f;border:2px solid #a9dfb5;font-size:15px;padding:10px 12px;box-shadow:none}
+.tab.on{background:linear-gradient(#35c759,#0a7a2f);color:white;border-color:#0a7a2f}
+.langBtn{background:#fff0f5;color:#b03a6b;border:2px solid #f3c6d8;font-size:15px;padding:8px 18px;border-radius:20px;box-shadow:none}
+.langBtn.on{background:linear-gradient(#ffe97a,#f5c542);color:#5b4300;border-color:#e8b93c}
+.card{background:#ffffff;color:#274d2d;border:2px solid #f3c6d8;border-left:8px solid #35c759;border-radius:18px;padding:14px;max-width:460px;margin:10px auto;text-align:left;box-shadow:0 6px 18px #d9a7bd2e}
+.card b{font-size:20px;color:#0a7a2f}
+.card img{width:74px;height:74px;border-radius:50%;object-fit:cover;float:right;border:3px solid #f5c542;box-shadow:0 0 0 3px #ffe3ef}
+.card img.doc{width:100%;height:auto;border-radius:12px;float:none;margin-top:8px}
+.talk{background:linear-gradient(#3ddc74,#159947);color:white;padding:11px 16px;font-size:16px;box-shadow:0 3px 0 #0a7a2f}
+.del{background:#ffe3ef;color:#b03a6b;padding:8px 12px;font-size:13px;box-shadow:none}
+.doneBtn{background:#d8f5dc;color:#0a7a2f;padding:8px 12px;font-size:13px;box-shadow:none}
+.small{font-size:14px;color:#7a5a12}
+#qrBox{background:white;border:2px solid #f3c6d8;border-radius:20px;padding:16px;width:230px;margin:14px auto;color:#274d2d;font-weight:bold}
+#qrCode{display:flex;justify-content:center;margin:8px auto}
+#floatBtns{position:fixed;right:14px;bottom:14px;z-index:99;display:flex;flex-direction:column;gap:10px}
+#floatBtns a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:27px;border:3px solid white;box-shadow:0 5px 14px #0003}
+#waFloat{background:#25d366}
+#callFloat{background:linear-gradient(#ffe97a,#f5c542)}
+@media print{body>*{display:none}#qrBox{display:block!important;border:0}}
+</style></head><body>
+<h1>💼 Evergreen Naukri</h1>
+<div id="tagline"></div>
+<div id="countBox"></div>
+<div>
+<button class="langBtn" id="btnEn" onclick="setLang('en')">English</button>
+<button class="langBtn" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+<button class="langBtn" id="shareBtn" onclick="shareApp()"></button>
+</div>
+<div>
+<button class="tab on" id="tabProfile" onclick="showTab('profileBox',this)"></button>
+<button class="tab" id="tabNeed" onclick="showTab('needBox',this)"></button>
+<button class="tab" id="tabList" onclick="showTab('listBox',this)"></button>
+<button class="tab" id="tabOwner" onclick="openOwner()"></button>
+</div>
+
+<div class="box" id="profileBox">
+<h2 id="profileHead"></h2>
+<input id="pName" maxlength="25">
+<select id="pGender"></select>
+<input id="pAge" inputmode="numeric" maxlength="2">
+<select id="pWork"></select>
+<select id="pStudy"></select>
+<input id="pExperience" maxlength="40">
+<input id="pAddress" maxlength="80">
+<select id="pShift"></select>
+<input id="pLanguage" maxlength="35">
+<select id="pVehicle"></select>
+<select id="pWhen"></select>
+<div class="small" id="photoText"></div>
+<input type="file" id="pPhoto" accept="image/*">
+<div class="small" id="docText"></div>
+<input type="file" id="pDoc" accept="image/*">
+<input id="pNumber" inputmode="numeric" maxlength="10">
+<button id="profileSubmit" onclick="addProfile()"></button>
+<div class="small" id="privacyText1"></div>
+</div>
+
+<div class="box" id="needBox" style="display:none">
+<h2 id="needHead"></h2>
+<input id="nShop" maxlength="35">
+<select id="nWork"></select>
+<input id="nHowMany" inputmode="numeric" maxlength="3">
+<input id="nAddress" maxlength="80">
+<select id="nShift"></select>
+<select id="nGender"></select>
+<input id="nExperience" maxlength="35">
+<textarea id="nNote" maxlength="120"></textarea>
+<input id="nNumber" inputmode="numeric" maxlength="10">
+<button id="needSubmit" onclick="addNeed()"></button>
+<div class="small" id="privacyText2"></div>
+</div>
+
+<div id="listBox" style="display:none">
+<div class="box"><h2 id="searchHead"></h2>
+<select id="searchWork" onchange="draw()"></select>
+<input id="searchName" oninput="draw()">
+</div>
+<h2 id="seekersHead"></h2><div id="profileList"></div>
+<h2 id="giversHead"></h2><div id="needList"></div>
+</div>
+
+<div id="ownerBox" style="display:none">
+<h2 id="ownerHead"></h2>
+<div class="box">
+<h2>🔑 Password Badlo / Change Password</h2>
+<input id="oldPass" type="password" placeholder="Purana password / Old password">
+<input id="newPass" type="password" placeholder="Naya password / New password">
+<input id="newPass2" type="password" placeholder="Naya password phir likho / Write again">
+<button onclick="changePassword()">✅ Password Badal Do</button>
+</div>
+<div id="ownerList"></div>
+</div>
+
+<div id="qrBox">📷 Scan karo, naukri pao
+<div id="qrCode"></div>
+Evergreen Naukri<br>Badhi Industrial Area, near Gannaur, Haryana<br>
+<button onclick="window.print()">🖨️ Poster Print Karo</button>
+</div>
+
+<div id="floatBtns">
+<a id="waFloat" target="_blank" title="WhatsApp">💬</a>
+<a id="callFloat" title="Call">📞</a>
+</div>
+
+<script>
+const DB="https://evergreen-ludo-default-rtdb.asia-southeast1.firebasedatabase.app";
+const MY_WHATSAPP='919729271170';
+const MY_CALL='9729271170';
+let OWNER_CODE='1234';
+async function loadPassword(){
+  try{
+    let s=await(await fetch(DB+"/naukriSettings/ownerCode.json")).json();
+    if(s)OWNER_CODE=String(s);
+  }catch(e){}
+}
+async function changePassword(){
+  if(val('oldPass')!==OWNER_CODE){alert('Purana password galat hai');return;}
+  if(val('newPass').length<4){alert('Naya password kam se kam 4 ank ka rakho');return;}
+  if(val('newPass')!==val('newPass2')){alert('Dono baar naya password ek jaisa likho');return;}
+  OWNER_CODE=val('newPass');
+  await fetch(DB+"/naukriSettings/ownerCode.json",
+    {method:'PUT',body:JSON.stringify(OWNER_CODE)});
+  document.getElementById('oldPass').value='';
+  document.getElementById('newPass').value='';
+  document.getElementById('newPass2').value='';
+  alert('Ho gaya! Ab naya password chalega, purana nahi');
+}
+const AREA='Badhi Industrial Area, near Gannaur, Haryana';
+const OLD_DAYS=60;
+let lang='en',profiles=[],needs=[],privates={},ownerOpen=false;
+const WORK=[['Factory work','फैक्ट्री का काम'],['Shop salesman','दुकान सेल्समैन'],
+['Helper / Godown','हेल्पर / गोदाम'],['Sewing factory','सिलाई फैक्ट्री'],['Tailor','दर्जी'],
+['Office work','ऑफिस का काम'],['Computer operator','कंप्यूटर ऑपरेटर'],
+['House work','घर का काम'],['Cooking','खाना बनाना'],['Driver','ड्राइवर'],
+['Security guard','सिक्योरिटी गार्ड'],['Cleaning','सफाई'],['Gardener','माली'],
+['Mason','मिस्त्री'],['Plumber','प्लंबर'],['Electrician','बिजली वाला'],
+['Painter','पेंट वाला'],['Carpenter','बढ़ई'],['Delivery boy','डिलीवरी वाला'],
+['Other work','दूसरा काम']];
+const T={
+en:{tagline:'Want a job or want workers? Add it here, we will do the rest',
+shareBtn:'📤 Share App',tabProfile:'✍️ My Profile',tabNeed:'🏭 Need Workers',
+tabList:'🔍 See List',tabOwner:'🔐 Owner',
+profileHead:'✍️ Add your profile for a job',needHead:'🏭 We need workers',
+searchHead:'🔍 Pick work and see',seekersHead:'🧑 People looking for a job',
+giversHead:'🏭 People looking for workers',ownerHead:'🔐 Owner only - all profiles',
+pName:'Write your name',pAge:'Age',pExperience:'Experience, like 2 years in factory',
+pAddress:'Your full address (only owner will see)',pLanguage:'Language, like Hindi, Punjabi',
+photoText:'Add your photo (if you want)',
+docText:'Resume / Aadhaar photo (only owner will see, if you want)',
+pNumber:'Your 10 digit mobile number',nShop:'Shop / factory name',
+nHowMany:'How many workers',nAddress:'Full address (only owner will see)',
+nExperience:'Experience needed, like 1 year',nNote:'Anything more about the work',
+nNumber:'Your 10 digit mobile number',searchName:'Search by name',
+submit:'✅ Submit',privacy:'Your number and address will not be shown to anyone in the app',
+allWork:'All work',noProfile:'No profile for this work yet',
+noNeed:'No requirement for this work yet',talkPerson:'💬 Talk for this person',
+talkJob:'💬 Talk for this job',remove:'Remove',workers:'workers',needed:'needed',
+age:'Age',exp:'Experience',firstName:'First write your name',
+firstShop:'Write shop / factory name',wrongNumber:'Write a correct 10 digit mobile number',
+done:'Done! WhatsApp will open now, press send there, so your number reaches us',
+ownerAsk:'Write owner code',wrongCode:'Wrong code',call:'📞 Call',wa:'💬 WhatsApp',
+count:(a,b)=>'🧑 '+a+' people &nbsp; 🏭 '+b+' factories / shops',
+jobDone:'✅ Job Done',jobDoneMark:'✅ Job mil gayi',againShow:'↩️ Show Again',
+commission:'Commission amount',commissionNote:'Commission note, like factory name',
+gotIt:'Got it',pending:'Pending',saveHisaab:'💾 Save Hisaab',saved:'Saved',
+gender:[['Male','Male'],['Female','Female']],
+study:['No study','5th pass','8th pass','10th pass','12th pass','ITI','Diploma','Graduate','Above graduate'],
+shift:['Day shift','Night shift','Both shifts ok'],
+vehicle:['Cannot drive','Can ride bike','Can drive car','Bike and car both'],
+when:['Need work now','Within one week','Within one month'],
+needGender:[['Both','Male or female, both ok'],['Male','Only male'],['Female','Only female']]},
+hi:{tagline:'नौकरी चाहिए या bande चाहिए, यहाँ डालो, बाकी बात हम करेंगे',
+shareBtn:'📤 App भेजो',tabProfile:'✍️ मेरी प्रोफाइल',tabNeed:'🏭 Bande चाहिए',
+tabList:'🔍 लिस्ट देखो',tabOwner:'🔐 मालिक',
+profileHead:'✍️ नौकरी के लिए अपनी प्रोफाइल डालो',needHead:'🏭 हमें bande चाहिए',
+searchHead:'🔍 काम चुन के देखो',seekersHead:'🧑 नौकरी ढूंढने वाले',
+giversHead:'🏭 Bande ढूंढने वाले',ownerHead:'🔐 सिर्फ मालिक के लिए - सारी प्रोफाइल',
+pName:'अपना नाम लिखो',pAge:'उम्र',pExperience:'तजुर्बा, जैसे 2 साल फैक्ट्री',
+pAddress:'अपना पूरा पता (सिर्फ मालिक देखेगा)',pLanguage:'भाषा, जैसे हिंदी, पंजाबी',
+photoText:'अपनी फोटो लगाओ (चाहो तो)',
+docText:'Resume / Aadhaar की फोटो (सिर्फ मालिक देखेगा, चाहो तो)',
+pNumber:'अपना 10 अंक का मोबाइल नंबर',nShop:'दुकान / फैक्ट्री का नाम',
+nHowMany:'कितने bande चाहिए',nAddress:'पूरा पता (सिर्फ मालिक देखेगा)',
+nExperience:'तजुर्बा कितना चाहिए, जैसे 1 साल',nNote:'काम के बारे में कुछ और लिखना हो तो',
+nNumber:'अपना 10 अंक का मोबाइल नंबर',searchName:'नाम से ढूंढो',
+submit:'✅ Submit करो',privacy:'तुम्हारा नंबर और पता app में किसी को नहीं दिखेगा',
+allWork:'सारे काम',noProfile:'अभी इस काम की कोई प्रोफाइल नहीं है',
+noNeed:'अभी इस काम की कोई मांग नहीं है',talkPerson:'💬 इसके लिए बात करो',
+talkJob:'💬 इस नौकरी के लिए बात करो',remove:'हटाओ',workers:'bande',needed:'चाहिए',
+age:'उम्र',exp:'तजुर्बा',firstName:'पहले अपना नाम लिखो',
+firstShop:'दुकान / फैक्ट्री का नाम लिखो',wrongNumber:'सही 10 अंक का मोबाइल नंबर लिखो',
+done:'हो गया! अब WhatsApp खुलेगा, वहाँ भेज दबाना, ताकि तुम्हारा नंबर हमारे पास आ जाए',
+ownerAsk:'मालिक वाला code लिखो',wrongCode:'Code गलत है',call:'📞 Call करो',wa:'💬 WhatsApp',
+count:(a,b)=>'🧑 '+a+' bande &nbsp; 🏭 '+b+' फैक्ट्री / दुकान',
+jobDone:'✅ नौकरी मिल गई',jobDoneMark:'✅ नौकरी मिल गई',againShow:'↩️ फिर दिखाओ',
+commission:'Commission कितना',commissionNote:'Commission note, जैसे फैक्ट्री का नाम',
+gotIt:'मिल गया',pending:'बाकी है',saveHisaab:'💾 हिसाब Save करो',saved:'Save हो गया',
+gender:[['Male','लड़का'],['Female','लड़की']],
+study:['पढ़ाई नहीं','5th pass','8th pass','10th pass','12th pass','ITI','Diploma','Graduate','उससे ऊपर'],
+shift:['दिन की shift','रात की shift','दोनों shift चलेगी'],
+vehicle:['गाड़ी नहीं आती','Bike आती है','Car आती है','Bike और car दोनों'],
+when:['तुरंत काम चाहिए','एक हफ्ते में','एक महीने में'],
+needGender:[['Both','लड़का या लड़की, दोनों चलेंगे'],['Male','सिर्फ लड़के'],['Female','सिर्फ लड़कियाँ']]}
+};
+const clean=s=>String(s||'').replace(/[<>&"]/g,'');
+const val=id=>document.getElementById(id).value.trim();
+const t=()=>T[lang];
+const isOld=x=>Date.now()-x.t>OLD_DAYS*24*60*60*1000;
+function workName(w){let f=WORK.find(x=>x[0]==w);return f?(lang=='hi'?f[1]:f[0]):w;}
+function fill(id,items,first){
+  let old=document.getElementById(id).value;
+  document.getElementById(id).innerHTML=(first?'<option value="">'+first+'</option>':'')
+  +items.map(x=>Array.isArray(x)?'<option value="'+x[0]+'">'+x[1]+'</option>'
+  :'<option>'+x+'</option>').join('');
+  if(old)document.getElementById(id).value=old;
+}
+function setLang(l){
+  lang=l;try{localStorage.setItem('naukriLang',l);}catch(e){}
+  document.getElementById('btnEn').classList.toggle('on',l=='en');
+  document.getElementById('btnHi').classList.toggle('on',l=='hi');
+  ['tagline','shareBtn','tabProfile','tabNeed','tabList','tabOwner','profileHead',
+   'needHead','searchHead','seekersHead','giversHead','ownerHead','photoText','docText']
+   .forEach(id=>{document.getElementById(id).innerText=t()[id];});
+  ['pName','pAge','pExperience','pAddress','pLanguage','pNumber','nShop','nHowMany',
+   'nAddress','nExperience','nNote','nNumber','searchName']
+   .forEach(id=>{document.getElementById(id).placeholder=t()[id];});
+  document.getElementById('profileSubmit').innerText=t().submit;
+  document.getElementById('needSubmit').innerText=t().submit;
+  document.getElementById('privacyText1').innerText=t().privacy;
+  document.getElementById('privacyText2').innerText=t().privacy;
+  let wl=WORK.map(w=>[w[0],lang=='hi'?w[1]:w[0]]);
+  fill('pWork',wl);fill('nWork',wl);fill('searchWork',wl,t().allWork);
+  fill('pGender',t().gender);fill('nGender',t().needGender);
+  fill('pStudy',t().study);fill('pShift',t().shift);fill('nShift',t().shift);
+  fill('pVehicle',t().vehicle);fill('pWhen',t().when);
+  draw();if(ownerOpen)drawOwner();
+}
+function shareApp(){
+  let s='💼 Evergreen Naukri\nNaukri chahiye ya bande chahiye, yaha profile daalo.\n'
+    +AREA+'\n'+location.href.split('?')[0];
+  window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank');
+}
+function showTab(id,btn){
+  ['profileBox','needBox','listBox','ownerBox'].forEach(x=>
+   document.getElementById(x).style.display=x==id?'block':'none');
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  if(btn)btn.classList.add('on'); if(id=='listBox')load();
+}
+function openOwner(){
+  if(prompt(t().ownerAsk)!==OWNER_CODE){alert(t().wrongCode);return;}
+  ownerOpen=true;showTab('ownerBox',document.getElementById('tabOwner'));load();
+}
+async function load(){
+  let s=await(await fetch(DB+"/naukriProfile.json")).json();
+  profiles=s?Object.entries(s).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t):[];
+  let s2=await(await fetch(DB+"/naukriMaang.json")).json();
+  needs=s2?Object.entries(s2).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t):[];
+  let liveP=profiles.filter(x=>!x.done&&!isOld(x)).length;
+  let liveN=needs.filter(x=>!x.done&&!isOld(x)).length;
+  document.getElementById('countBox').innerHTML=t().count(liveP,liveN);
+  if(ownerOpen){
+    let s3=await(await fetch(DB+"/naukriPrivate.json")).json();
+    privates=s3||{};drawOwner();
+  }
+  draw();
+}
+function draw(){
+  let picked=val('searchWork'),naam=val('searchName').toLowerCase();
+  let pl=profiles.filter(x=>!x.done&&!isOld(x)&&(!picked||x.work==picked)
+    &&(!naam||(x.name||'').toLowerCase().includes(naam)));
+  document.getElementById('profileList').innerHTML=pl.length?pl.map(x=>
+  `<div class="card">${x.photo?'<img src="'+x.photo+'">':''}
+   <b>${clean(x.name)}</b> — ${clean(workName(x.work))}<br>
+   🧑 ${clean(x.gender)}, ${t().age} ${clean(x.age)} &nbsp; 🎓 ${clean(x.study)}<br>
+   🛠️ ${clean(x.experience)}<br>📍 ${AREA}<br>
+   ⏰ ${clean(x.shift)} &nbsp; 🗣️ ${clean(x.language)}<br>
+   🚲 ${clean(x.vehicle)} &nbsp; 📅 ${clean(x.when)}<br>
+   <button class="talk" onclick="talk('profile','${clean(x.name)}','${clean(x.work)}')">${t().talkPerson}</button></div>`
+  ).join(''):'<div class="box">'+t().noProfile+'</div>';
+  let nl=needs.filter(x=>!x.done&&!isOld(x)&&(!picked||x.work==picked));
+  document.getElementById('needList').innerHTML=nl.length?nl.map(x=>
+  `<div class="card"><b>${clean(workName(x.work))}</b> ${t().needed} — ${clean(x.howMany)} ${t().workers}<br>
+   📍 ${AREA} &nbsp; ⏰ ${clean(x.shift)}<br>🧑 ${clean(x.gender)}<br>
+   🛠️ ${t().exp}: ${clean(x.experience)}<br>${x.note?'📝 '+clean(x.note)+'<br>':''}
+   <button class="talk" onclick="talk('need','${clean(x.work)}','')">${t().talkJob}</button></div>`
+  ).join(''):'<div class="box">'+t().noNeed+'</div>';
+}
+function drawOwner(){
+  let all=[...profiles.map(x=>({...x,kind:'profile'})),
+           ...needs.map(x=>({...x,kind:'need'}))].sort((a,b)=>b.t-a.t);
+  document.getElementById('ownerList').innerHTML=all.length?all.map(x=>{
+    let p=privates[x.id]||{};
+    return `<div class="card">${x.photo?'<img src="'+x.photo+'">':''}
+    <b>${clean(x.name||p.shop||workName(x.work))}</b> — ${clean(workName(x.work))}
+    (${x.kind=='profile'?'Job seeker':'Needs workers'})
+    ${x.done?' <b>'+t().jobDoneMark+'</b>':''}${isOld(x)?' <b>60 din purani</b>':''}<br>
+    📞 ${clean(p.number)}<br>🏠 ${clean(p.address)}<br>
+    🛠️ ${clean(x.experience)} &nbsp; ⏰ ${clean(x.shift)}<br>
+    ${p.doc?'<img class="doc" src="'+p.doc+'">':''}
+    <input id="amt-${x.id}" placeholder="${t().commission}" inputmode="numeric" value="${clean(p.commission)}">
+    <input id="note-${x.id}" placeholder="${t().commissionNote}" value="${clean(p.commissionNote)}">
+    <select id="got-${x.id}">
+      <option value="pending" ${p.commissionGot=='pending'?'selected':''}>${t().pending}</option>
+      <option value="got" ${p.commissionGot=='got'?'selected':''}>${t().gotIt}</option>
+    </select>
+    <button onclick="saveHisaab('${x.id}')">${t().saveHisaab}</button><br>
+    <a href="tel:${clean(p.number)}"><button>${t().call}</button></a>
+    <a target="_blank" href="https://wa.me/91${clean(p.number)}"><button class="talk">${t().wa}</button></a>
+    <button class="doneBtn" onclick="toggleDone('${x.kind}','${x.id}',${x.done?'false':'true'})">${x.done?t().againShow:t().jobDone}</button>
+    <button class="del" onclick="removeItem('${x.kind}','${x.id}')">${t().remove}</button></div>`;
+  }).join(''):'<div class="box">No profile yet</div>';
+}
+async function saveHisaab(id){
+  let p=privates[id]||{};
+  p.commission=val('amt-'+id);p.commissionNote=val('note-'+id);
+  p.commissionGot=val('got-'+id);privates[id]=p;
+  await fetch(DB+"/naukriPrivate/"+id+".json",{method:'PUT',body:JSON.stringify(p)});
+  alert(t().saved);
+}
+async function toggleDone(kind,id,done){
+  let place=kind=='profile'?'naukriProfile':'naukriMaang';
+  await fetch(DB+"/"+place+"/"+id+"/done.json",{method:'PUT',body:JSON.stringify(done)});
+  load();
+}
+function talk(kind,name,work){
+  let s=kind=='profile'
+   ?'Hello, I came from Evergreen Naukri app.\nI want to talk about '+name+' ('+work+') profile.'
+   :'Hello, I came from Evergreen Naukri app.\nI want to talk about the '+name+' job at '+AREA+'.';
+  window.open('https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent(s),'_blank');
+}
+async function removeItem(kind,id){
+  let place=kind=='profile'?'naukriProfile':'naukriMaang';
+  await fetch(DB+"/"+place+"/"+id+".json",{method:'DELETE'});
+  await fetch(DB+"/naukriPrivate/"+id+".json",{method:'DELETE'});load();
+}
+function smallPhoto(file,big){
+  return new Promise(res=>{
+    if(!file)return res('');
+    let img=new Image();img.onload=()=>{
+      let c=document.createElement('canvas');let s=Math.min(1,(big?700:300)/img.width);
+      c.width=img.width*s;c.height=img.height*s;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',.7));};
+    img.onerror=()=>res('');img.src=URL.createObjectURL(file);
+  });
+}
+async function savePrivate(id,data){
+  await fetch(DB+"/naukriPrivate/"+id+".json",{method:'PUT',body:JSON.stringify(data)});
+}
+async function addProfile(){
+  if(!val('pName')){alert(t().firstName);return;}
+  if(!/^[6-9][0-9]{9}$/.test(val('pNumber'))){alert(t().wrongNumber);return;}
+  let photo=await smallPhoto(document.getElementById('pPhoto').files[0]);
+  let doc=await smallPhoto(document.getElementById('pDoc').files[0],true);
+  let p={name:val('pName'),gender:val('pGender'),age:val('pAge'),work:val('pWork'),
+    study:val('pStudy'),experience:val('pExperience'),shift:val('pShift'),
+    language:val('pLanguage'),vehicle:val('pVehicle'),when:val('pWhen'),
+    photo:photo,t:Date.now()};
+  let r=await fetch(DB+"/naukriProfile.json",{method:'POST',body:JSON.stringify(p)});
+  let saved=await r.json();
+  await savePrivate(saved.name,{number:val('pNumber'),address:val('pAddress'),doc:doc});
+  alert(t().done);
+  let s='Hello, I added my profile on Evergreen Naukri.\nName: '+p.name
+    +'\nWork: '+p.work+'\nMy number: '+val('pNumber');
+  window.open('https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent(s),'_blank');load();
+}
+async function addNeed(){
+  if(!val('nShop')){alert(t().firstShop);return;}
+  if(!/^[6-9][0-9]{9}$/.test(val('nNumber'))){alert(t().wrongNumber);return;}
+  let m={work:val('nWork'),howMany:val('nHowMany'),shift:val('nShift'),
+    gender:val('nGender'),experience:val('nExperience'),note:val('nNote'),t:Date.now()};
+  let r=await fetch(DB+"/naukriMaang.json",{method:'POST',body:JSON.stringify(m)});
+  let saved=await r.json();
+  await savePrivate(saved.name,{number:val('nNumber'),address:val('nAddress'),shop:val('nShop')});
+  alert(t().done);
+  let s='Hello, we need workers.\nShop/Factory: '+val('nShop')
+    +'\nWork: '+m.work+'\nHow many: '+m.howMany+'\nMy number: '+val('nNumber');
+  window.open('https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent(s),'_blank');load();
+}
+document.getElementById('waFloat').href='https://wa.me/'+MY_WHATSAPP
+  +'?text='+encodeURIComponent('Hello, I came from Evergreen Naukri app');
+document.getElementById('callFloat').href='tel:'+MY_CALL;
+try{new QRCode(document.getElementById('qrCode'),
+  {text:location.href.split('?')[0],width:170,height:170});}catch(e){}
+try{lang=localStorage.getItem('naukriLang')||'en';}catch(e){}
+setLang(lang);loadPassword();load();setInterval(load,10000);
+</script></body></html>
